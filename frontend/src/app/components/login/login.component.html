@@ -1,0 +1,42 @@
+<div class="flex items-center justify-center min-h-[80vh] py-10">
+  <div class="w-full max-w-md mx-auto glass rounded-xl p-8 animate-slide-up">
+      <div class="text-center mb-8">
+          <h2 class="text-3xl font-bold text-slate-800">Welcome Back</h2>
+          <p class="text-slate-500 mt-2">Login to Agri Mitra</p>
+      </div>
+      
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+          
+          <!-- Account ID -->
+          <div class="mb-5">
+              <label for="email" class="block mb-2 text-sm font-medium text-slate-700">Account ID</label>
+              <input formControlName="email" type="text" id="email" class="bg-white/50 border border-slate-200 text-slate-900 text-sm rounded-lg focus:ring-emerald-500 focus:border-emerald-500 block w-full p-3 transition-colors outline-none" placeholder="e.g. FMR-1234-567" required>
+              <p *ngIf="f['email'].touched && f['email'].errors?.['required']" class="mt-2 text-sm text-red-500">Account ID is required</p>
+          </div>
+
+          <!-- Password -->
+          <div class="mb-8">
+              <label for="password" class="block mb-2 text-sm font-medium text-slate-700">Password</label>
+              <input formControlName="password" type="password" id="password" class="bg-white/50 border border-slate-200 text-slate-900 text-sm rounded-lg focus:ring-emerald-500 focus:border-emerald-500 block w-full p-3 transition-colors outline-none" required>
+              <p *ngIf="f['password'].touched && f['password'].errors?.['required']" class="mt-2 text-sm text-red-500">Password is required</p>
+          </div>
+
+          <div *ngIf="errorMessage" class="mb-6 p-4 text-sm text-red-700 rounded-lg bg-red-50/80 backdrop-blur-sm border border-red-100" role="alert">
+              {{ errorMessage }}
+          </div>
+
+           <button type="submit" [disabled]="loginForm.invalid || isLoading" class="btn-primary w-full disabled:opacity-50 text-base py-3">
+               <span *ngIf="!isLoading">Secure Login</span>
+               <span *ngIf="isLoading" class="flex items-center justify-center gap-2">
+                   <svg class="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+                   Logging in...
+               </span>
+           </button>
+           
+           <div class="text-sm font-medium text-slate-500 mt-6 text-center">
+               Not registered? 
+               <a routerLink="/register/farmer" class="text-emerald-600 hover:text-emerald-700 hover:underline">Create account</a>
+           </div>
+      </form>
+  </div>
+</div>

@@ -1,0 +1,67 @@
+<div class="py-8">
+  <div class="max-w-2xl mx-auto bg-white rounded-lg shadow-sm border border-gray-100 p-8">
+      <div class="mb-6">
+          <h2 class="text-2xl font-bold text-agri-dark">Sell Your Product</h2>
+          <p class="text-gray-500 mt-1">Submit your crop details for Admin verification and Vendor bidding.</p>
+      </div>
+
+      <div *ngIf="successMessage" class="p-4 mb-6 text-sm text-green-800 rounded-lg bg-green-50" role="alert">
+        <span class="font-medium">Success!</span> {{ successMessage }}
+      </div>
+
+      <form *ngIf="!successMessage" [formGroup]="productForm" (ngSubmit)="onSubmit()">
+          <div class="mb-6">
+              <label class="block mb-2 text-sm font-medium text-gray-900">Crop / Product Name</label>
+              <select formControlName="name" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-agri-green focus:border-agri-green block w-full p-2.5">
+                  <option value="" disabled selected>Select Product</option>
+                  <option *ngFor="let p of availableCrops" [value]="p">{{p}}</option>
+              </select>
+          </div>
+
+          <div class="grid gap-6 mb-6 md:grid-cols-2">
+              <div>
+                  <label class="block mb-2 text-sm font-medium text-gray-900">Quality Grade</label>
+                  <select formControlName="qualityGrade" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-agri-green focus:border-agri-green block w-full p-2.5">
+                      <option value="A+">A+ (Premium)</option>
+                      <option value="A">A (Excellent)</option>
+                      <option value="B">B (Good)</option>
+                      <option value="C">C (Average)</option>
+                  </select>
+              </div>
+              <div>
+                  <label class="block mb-2 text-sm font-medium text-gray-900">Quantity (in Quintals)</label>
+                  <input formControlName="quantity" type="number" min="1" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-agri-green focus:border-agri-green block w-full p-2.5" required>
+              </div>
+          </div>
+
+          <div class="mb-6 bg-blue-50 p-4 rounded-lg border border-blue-100">
+              <div class="flex items-center text-blue-800 text-sm font-medium mb-2">
+                  <svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20"><path d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd" fill-rule="evenodd"></path></svg>
+                  Current Market Reference Price: 
+                  <span class="ml-1 font-bold">₹{{ getMarketPrice() }} / Quintal</span>
+              </div>
+          </div>
+
+          <div class="grid gap-6 mb-6 md:grid-cols-2">
+              <div>
+                  <label class="block mb-2 text-sm font-medium text-gray-900">Minimum Expected Price (₹)</label>
+                  <input formControlName="minimumPrice" type="number" min="1" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-agri-green focus:border-agri-green block w-full p-2.5" placeholder="Your target price" required>
+                  <p class="text-xs text-gray-500 mt-1">Vendors will not see this minimum price.</p>
+              </div>
+              <div>
+                  <label class="block mb-2 text-sm font-medium text-gray-900">Pickup Location (City/District)</label>
+                  <input formControlName="location" type="text" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-agri-green focus:border-agri-green block w-full p-2.5" placeholder="e.g. Pune, Maharashtra" required>
+              </div>
+          </div>
+
+          <div *ngIf="errorMessage" class="mb-4 p-4 text-sm text-red-800 rounded-lg bg-red-50" role="alert">
+              {{ errorMessage }}
+          </div>
+
+          <button type="submit" [disabled]="productForm.invalid || isLoading" class="w-full text-white bg-agri-green hover:bg-agri-dark focus:ring-4 focus:outline-none focus:ring-green-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center disabled:opacity-50">
+              <span *ngIf="!isLoading">Submit Request to Admin</span>
+              <span *ngIf="isLoading">Submitting...</span>
+          </button>
+      </form>
+  </div>
+</div>

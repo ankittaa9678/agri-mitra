@@ -1,0 +1,68 @@
+<div class="py-8">
+  <div class="mb-6">
+      <h2 class="text-2xl font-bold text-agri-dark">Payment History & Tracking</h2>
+      <p class="text-gray-500 mt-1">Track finalized auctions, deducted commissions, and your final payout status.</p>
+  </div>
+
+  <div class="grid gap-6 mb-8 md:grid-cols-2">
+      <div class="bg-gradient-to-br from-green-500 to-green-600 rounded-lg shadow-sm p-6 text-white transform hover:-translate-y-1 transition duration-300">
+          <h3 class="text-lg font-medium text-green-100 mb-1">Total Earnings (Received)</h3>
+          <p class="text-3xl font-bold">₹{{ totalReceived | number:'1.2-2' }}</p>
+      </div>
+      <div class="bg-gradient-to-br from-yellow-500 to-yellow-600 rounded-lg shadow-sm p-6 text-white transform hover:-translate-y-1 transition duration-300">
+          <h3 class="text-lg font-medium text-yellow-100 mb-1">Pending Payments</h3>
+          <p class="text-3xl font-bold">₹{{ pendingAmount | number:'1.2-2' }}</p>
+      </div>
+  </div>
+
+  <div class="bg-white shadow-md rounded-lg overflow-hidden border border-gray-100">
+      <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left text-gray-500">
+              <thead class="text-xs text-gray-700 uppercase bg-gray-50 border-b">
+                  <tr>
+                      <th scope="col" class="px-6 py-4">Order ID & Crop</th>
+                      <th scope="col" class="px-6 py-4 text-right">Auction Bid Price</th>
+                      <th scope="col" class="px-6 py-4 text-right text-red-500">Admin Commission (2%)</th>
+                      <th scope="col" class="px-6 py-4 text-right">Final Amount</th>
+                      <th scope="col" class="px-6 py-4 text-center">Payment Status</th>
+                  </tr>
+              </thead>
+              <tbody class="divide-y divide-gray-100">
+                  <tr *ngFor="let order of myOrders" class="hover:bg-gray-50 transition-colors">
+                      <td class="px-6 py-4">
+                          <p class="font-bold text-gray-900">#ORD-{{order.id}}</p>
+                          <p class="text-xs text-gray-500">{{order.winningBid?.product?.name}} ({{order.winningBid?.product?.quantity}} Qt)</p>
+                      </td>
+                      <td class="px-6 py-4 text-right font-medium text-gray-900">
+                          ₹{{order.winningBid?.amount | number:'1.2-2'}}
+                      </td>
+                      <td class="px-6 py-4 text-right text-red-500">
+                          -₹{{order.commission | number:'1.2-2'}}
+                      </td>
+                      <td class="px-6 py-4 text-right font-bold text-agri-green">
+                          ₹{{order.finalAmountToFarmer | number:'1.2-2'}}
+                      </td>
+                      <td class="px-6 py-4 text-center">
+                          <span class="px-3 py-1 text-xs font-semibold rounded-full"
+                              [ngClass]="{
+                                  'bg-yellow-100 text-yellow-800': order.paymentStatus === 'PENDING',
+                                  'bg-green-100 text-green-800': order.paymentStatus === 'COMPLETED'
+                              }">
+                              {{ order.paymentStatus }}
+                          </span>
+                      </td>
+                  </tr>
+                  
+                  <tr *ngIf="myOrders.length === 0">
+                      <td colspan="5" class="p-8 text-center text-gray-500">
+                          <svg class="mx-auto h-12 w-12 text-gray-300 mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                          </svg>
+                          No payment records found. Payments will appear here once vendors win your crop auctions.
+                      </td>
+                  </tr>
+              </tbody>
+          </table>
+      </div>
+  </div>
+</div>

@@ -1,0 +1,71 @@
+<div class="py-8">
+  <div class="mb-6 flex justify-between items-center bg-agri-dark text-white p-6 rounded-lg shadow-md bg-gradient-to-r from-agri-dark to-agri-green">
+      <div>
+        <h2 class="text-3xl font-bold">Admin Control Center</h2>
+        <p class="text-green-100 mt-1">Review pending crop listings from farmers before opening them to vendor auctions.</p>
+      </div>
+      <div class="hidden md:block">
+          <svg class="w-16 h-16 text-white opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"></path></svg>
+      </div>
+  </div>
+
+  <div *ngIf="message" class="p-4 mb-6 text-sm rounded-lg"
+       [ngClass]="messageType === 'success' ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'">
+      {{ message }}
+  </div>
+
+  <div class="bg-white shadow-md rounded-lg overflow-hidden border border-gray-100">
+      <div class="p-6 border-b border-gray-200 flex justify-between items-center">
+          <h3 class="text-xl font-bold text-gray-800">Pending Farmer Requests ({{ pendingProducts.length }})</h3>
+      </div>
+      
+      <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left text-gray-500">
+              <thead class="text-xs text-gray-700 uppercase bg-gray-50">
+                  <tr>
+                      <th scope="col" class="px-6 py-4">Farmer Info</th>
+                      <th scope="col" class="px-6 py-4">Product Details</th>
+                      <th scope="col" class="px-6 py-4">Location</th>
+                      <th scope="col" class="px-6 py-4 text-center">Action</th>
+                  </tr>
+              </thead>
+              <tbody>
+                  <tr *ngFor="let product of pendingProducts" class="bg-white border-b hover:bg-gray-50">
+                      <td class="px-6 py-4">
+                          <p class="font-bold text-gray-900">{{ product.farmer?.firstName }} {{ product.farmer?.lastName }}</p>
+                          <div class="flex items-center mt-0.5">
+                              <svg class="w-3.5 h-3.5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                              <span class="text-xs font-bold text-gray-700 ml-1">{{ product.farmer?.rating ? (product.farmer.rating | number:'1.1-1') : 'New' }}</span>
+                              <span *ngIf="product.farmer?.ratingCount" class="text-xs text-gray-400 ml-1">({{ product.farmer.ratingCount }})</span>
+                          </div>
+                          <p class="text-[11px] text-gray-500 mt-1">Contact: {{ product.farmer?.contactNumber }}</p>
+                      </td>
+                      <td class="px-6 py-4">
+                          <p class="font-bold text-agri-dark text-base">{{ product.name }} (<span class="text-gray-600 text-sm p-1 bg-gray-100 rounded">Grade {{ product.qualityGrade }}</span>)</p>
+                          <p class="text-sm text-gray-600 mt-1">{{ product.quantity }} Quintals</p>
+                      </td>
+                      <td class="px-6 py-4 font-medium">{{ product.location }}</td>
+                      <td class="px-6 py-4 flex justify-center space-x-2">
+                          <button (click)="approveProduct(product.id)" class="text-white bg-green-500 hover:bg-green-600 focus:ring-4 focus:outline-none focus:ring-green-300 font-medium rounded-lg text-sm px-4 py-2 text-center transition-colors">
+                            Approve
+                          </button>
+                          <button (click)="rejectProduct(product.id)" class="text-white bg-red-500 hover:bg-red-600 focus:ring-4 focus:outline-none focus:ring-red-300 font-medium rounded-lg text-sm px-4 py-2 text-center transition-colors">
+                            Reject
+                          </button>
+                      </td>
+                  </tr>
+                  
+                  <tr *ngIf="pendingProducts.length === 0">
+                      <td colspan="4" class="px-6 py-10 text-center text-gray-500">
+                          <svg class="mx-auto h-12 w-12 text-gray-300 mb-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                          </svg>
+                          <p class="text-lg">All caught up!</p>
+                          <p class="text-sm mt-1">No pending crop listings require your attention.</p>
+                      </td>
+                  </tr>
+              </tbody>
+          </table>
+      </div>
+  </div>
+</div>

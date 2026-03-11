@@ -1,0 +1,78 @@
+<div class="flex items-center justify-center min-h-[80vh] bg-agri-light py-10">
+  <div class="w-full max-w-2xl mx-auto bg-white rounded-lg shadow-lg border border-gray-100 p-8">
+      <div class="text-center mb-6">
+          <h2 class="text-3xl font-bold text-agri-dark">Admin Registration</h2>
+          <p class="text-gray-500 mt-2">Manage the Agri Mitra Platform</p>
+      </div>
+
+      <div *ngIf="successMessage" class="p-4 mb-4 text-sm text-green-800 rounded-lg bg-green-50" role="alert">
+        <span class="font-medium">Success!</span> {{ successMessage }}
+        <br>
+        <span class="font-bold text-lg mt-2 block">Your Account ID: {{ accountId }}</span>
+      </div>
+      
+      <form *ngIf="!successMessage" [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+          
+          <div class="grid gap-6 mb-6 md:grid-cols-2">
+              <div>
+                  <label class="block mb-2 text-sm font-medium text-gray-900">First name</label>
+                  <input formControlName="firstName" type="text" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-agri-green focus:border-agri-green block w-full p-2.5" required>
+                  <p *ngIf="f['firstName'].touched && f['firstName'].invalid" class="text-sm text-red-600">First name is required (max 50 chars)</p>
+              </div>
+              <div>
+                  <label class="block mb-2 text-sm font-medium text-gray-900">Last name</label>
+                  <input formControlName="lastName" type="text" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-agri-green focus:border-agri-green block w-full p-2.5" required>
+              </div>
+              <div>
+                  <label class="block mb-2 text-sm font-medium text-gray-900">Aadhar Number</label>
+                  <input formControlName="aadharNumber" type="text" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-agri-green focus:border-agri-green block w-full p-2.5" placeholder="12 Digit Aadhar" required>
+                  <p *ngIf="f['aadharNumber'].touched && f['aadharNumber'].invalid" class="text-sm text-red-600">Must be exactly 12 digits</p>
+              </div>  
+              <div>
+                  <label class="block mb-2 text-sm font-medium text-gray-900">Contact Number</label>
+                  <input formControlName="contactNumber" type="tel" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-agri-green focus:border-agri-green block w-full p-2.5" placeholder="10 Digit Number" required>
+              </div>
+          </div>
+
+          <div class="mb-6">
+              <label class="block mb-2 text-sm font-medium text-gray-900">Admin Email</label>
+              <input formControlName="email" type="email" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-agri-green focus:border-agri-green block w-full p-2.5" placeholder="must end with @agrimitra.com" required>
+               <p *ngIf="f['email'].touched && f['email'].errors?.['pattern']" class="text-sm text-red-600">Must end with @agrimitra.com</p>
+          </div> 
+          
+          <div class="mb-6">
+              <label class="block mb-2 text-sm font-medium text-gray-900">Address</label>
+              <input formControlName="address" type="text" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-agri-green focus:border-agri-green block w-full p-2.5" required>
+          </div>
+
+          <div class="grid gap-6 mb-6 md:grid-cols-2">
+              <div>
+                  <label class="block mb-2 text-sm font-medium text-gray-900">Password</label>
+                  <input formControlName="password" type="password" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-agri-green focus:border-agri-green block w-full p-2.5" required>
+                  <p *ngIf="f['password'].touched && f['password'].invalid" class="text-sm text-red-600 mt-1">
+                      Must be 6-30 chars, include upper, lower, digit, and special char.
+                  </p>
+              </div>
+              <div>
+                  <label class="block mb-2 text-sm font-medium text-gray-900">Confirm password</label>
+                  <input formControlName="confirmPassword" type="password" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-agri-green focus:border-agri-green block w-full p-2.5" required>
+                  <p *ngIf="registerForm.errors?.['passwordMismatch'] && f['confirmPassword'].touched" class="text-sm text-red-600 mt-1">Passwords do not match.</p>
+              </div>
+          </div>
+
+          <div *ngIf="errorMessage" class="mb-4 p-4 text-sm text-red-800 rounded-lg bg-red-50" role="alert">
+              {{ errorMessage }}
+          </div>
+          
+          <button type="submit" [disabled]="registerForm.invalid || isLoading" class="w-full text-white bg-agri-green hover:bg-agri-dark focus:ring-4 focus:outline-none focus:ring-green-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center disabled:opacity-50">
+              <span *ngIf="!isLoading">Register as Admin</span>
+              <span *ngIf="isLoading">Registering...</span>
+          </button>
+          
+          <div class="text-sm font-medium text-gray-500 mt-4 text-center">
+               Already have an account? 
+               <a routerLink="/login" class="text-agri-green hover:underline">Log in</a>
+           </div>
+      </form>
+  </div>
+</div>
