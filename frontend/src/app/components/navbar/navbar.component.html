@@ -6,12 +6,12 @@
     <div class="flex md:order-2 space-x-3 md:space-x-0 rtl:space-x-reverse">
       <!-- Show Login/Register if NOT logged in -->
       <ng-container *ngIf="!isLoggedIn">
+        <button routerLink="/" type="button" class="text-slate-600 hover:text-emerald-600 font-medium rounded-lg text-sm px-4 py-2.5 text-center mr-2 transition-colors hover:bg-emerald-50">Home</button>
         <button routerLink="/login" type="button" class="text-slate-600 hover:text-emerald-600 font-medium rounded-lg text-sm px-4 py-2.5 text-center mr-2 lg:mr-4 transition-colors hover:bg-emerald-50">Log In</button>
         <button [matMenuTriggerFor]="registerMenu" type="button" class="btn-primary">Register</button>
         <mat-menu #registerMenu="matMenu" class="glass">
             <button mat-menu-item routerLink="/register/farmer">🌾 As Farmer</button>
             <button mat-menu-item routerLink="/register/vendor">🏢 As Vendor</button>
-            <button mat-menu-item routerLink="/register/admin">🛡 As Admin</button>
         </mat-menu>
       </ng-container>
 
@@ -35,7 +35,8 @@
         <ng-container *ngIf="role === 'ROLE_ADMIN'">
             <li><a routerLink="/admin" routerLinkActive="text-emerald-600 font-bold" [routerLinkActiveOptions]="{exact: true}" class="block py-2 px-3 text-slate-700 rounded hover:text-emerald-600 md:p-0 transition-colors">Pending Requests</a></li>
             <li><a routerLink="/admin/bidding" routerLinkActive="text-emerald-600 font-bold" class="block py-2 px-3 text-slate-700 rounded hover:text-emerald-600 md:p-0 transition-colors">Bidding Panel</a></li>
-            <li><a routerLink="/admin/delivery" routerLinkActive="text-emerald-600 font-bold" class="block py-2 px-3 text-slate-700 rounded hover:text-emerald-600 md:p-0 transition-colors">Delivery & Orders</a></li>
+            <li><a routerLink="/admin/payments" routerLinkActive="text-emerald-600 font-bold" class="block py-2 px-3 text-slate-700 rounded hover:text-emerald-600 md:p-0 transition-colors">Payments</a></li>
+            <li><a routerLink="/admin/delivery" routerLinkActive="text-emerald-600 font-bold" class="block py-2 px-3 text-slate-700 rounded hover:text-emerald-600 md:p-0 transition-colors">Delivery</a></li>
         </ng-container>
 
         <!-- Vendor Links -->
@@ -43,6 +44,7 @@
             <li><a routerLink="/vendor" routerLinkActive="text-emerald-600 font-bold" [routerLinkActiveOptions]="{exact: true}" class="block py-2 px-3 text-slate-700 rounded hover:text-emerald-600 md:p-0 transition-colors">Home</a></li>
             <li><a routerLink="/vendor/products" routerLinkActive="text-emerald-600 font-bold" class="block py-2 px-3 text-slate-700 rounded hover:text-emerald-600 md:p-0 transition-colors">Available Products</a></li>
             <li><a routerLink="/vendor/bids" routerLinkActive="text-emerald-600 font-bold" class="block py-2 px-3 text-slate-700 rounded hover:text-emerald-600 md:p-0 transition-colors">My Bids</a></li>
+            <li><a routerLink="/vendor/payments" routerLinkActive="text-emerald-600 font-bold" class="block py-2 px-3 text-slate-700 rounded hover:text-emerald-600 md:p-0 transition-colors">Payments</a></li>
             <li><a routerLink="/vendor/tracking" routerLinkActive="text-emerald-600 font-bold" class="block py-2 px-3 text-slate-700 rounded hover:text-emerald-600 md:p-0 transition-colors">Orders & Tracking</a></li>
         </ng-container>
 

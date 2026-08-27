@@ -14,6 +14,9 @@ export class BiddingPanelComponent implements OnInit {
 
   message = '';
   messageType = '';
+  
+  showConfirmModal = false;
+  bidToConfirm: any = null;
 
   constructor(private api: ApiService) { }
 
@@ -45,17 +48,31 @@ export class BiddingPanelComponent implements OnInit {
       });
   }
 
-  selectWinner(bidId: number): void {
-      if(confirm('Are you sure you want to declare this Bid as the Winner? This will finalize the auction and create an Order.')) {
-          this.api.selectWinningBid(bidId).subscribe({
-              next: () => {
-                  this.showMessage('Winner declared! Order is now processed for payment and delivery.', 'success');
-                  this.selectedProduct = null;
-                  this.fetchApprovedProducts(); // Refresh list to remove finalized product
-              },
-              error: () => this.showMessage('Failed to finalize winner.', 'error')
-          });
-      }
+  openConfirmModal(bid: any): void {
+      this.bidToConfirm = bid;
+      this.showConfirmModal = true;
+  }
+
+  closeConfirmModal(): void {
+      this.showConfirmModal = false;
+      this.bidToConfirm = null;
+  }
+
+  executeSelectWinner(): void {
+      if(!this.bidToConfirm) return;
+      
+      this.api.selectWinningBid(this.bidToConfirm.id).subscribe({
+          next: () => {
+              this.showMessage('Winner declared! Order is now processed for payment and delivery.', 'success');
+              this.selectedProduct = null;
+              this.closeConfirmModal();
+              this.fetchApprovedProducts();
+          },
+          error: () => {
+              this.showMessage('Failed to finalize winner.', 'error');
+              this.closeConfirmModal();
+          }
+      });
   }
 
   private showMessage(msg: string, type: string) {

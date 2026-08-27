@@ -1,0 +1,22 @@
+# Operating System Files
+.DS_Store
+Thumbs.db
+
+# Build Output & Dependencies
+**/target/
+**/node_modules/
+**/.angular/
+**/dist/
+*.jar
+
+# IDE & Editor files
+.idea/
+.vscode/
+*.iml
+*.classpath
+*.project
+*.settings/
+
+# Environment & Logs
+*.log
+.env

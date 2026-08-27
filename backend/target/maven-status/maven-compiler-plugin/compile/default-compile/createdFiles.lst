@@ -21,6 +21,7 @@ com/agrimitra/dto/AuthResponse.class
 com/agrimitra/dto/BidRequest.class
 com/agrimitra/entities/Role.class
 com/agrimitra/entities/ProductStatus.class
+com/agrimitra/config/DatabaseSeeder.class
 com/agrimitra/entities/BidStatus.class
 com/agrimitra/dto/RegisterRequest.class
 com/agrimitra/services/FarmerService.class

@@ -30,7 +30,8 @@
               </div>
               <div>
                   <label class="block mb-2 text-sm font-medium text-gray-900">Quantity (in Quintals)</label>
-                  <input formControlName="quantity" type="number" min="1" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-agri-green focus:border-agri-green block w-full p-2.5" required>
+                  <input formControlName="quantity" type="number" min="1" max="999999" oninput="if(this.value.length > 6) this.value = this.value.slice(0, 6);" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-agri-green focus:border-agri-green block w-full p-2.5" required>
+                  <p *ngIf="productForm.get('quantity')?.hasError('max') && productForm.get('quantity')?.touched" class="text-xs text-red-500 mt-1 font-medium">Quantity cannot exceed 999,999 quintals.</p>
               </div>
           </div>
 
@@ -45,8 +46,9 @@
           <div class="grid gap-6 mb-6 md:grid-cols-2">
               <div>
                   <label class="block mb-2 text-sm font-medium text-gray-900">Minimum Expected Price (₹)</label>
-                  <input formControlName="minimumPrice" type="number" min="1" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-agri-green focus:border-agri-green block w-full p-2.5" placeholder="Your target price" required>
-                  <p class="text-xs text-gray-500 mt-1">Vendors will not see this minimum price.</p>
+                  <input formControlName="minimumPrice" type="number" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-agri-green focus:border-agri-green block w-full p-2.5" placeholder="Set your price">
+                  <p *ngIf="productForm.get('minimumPrice')?.hasError('min')" class="text-xs text-red-600 mt-1 font-medium">Price cannot be less than market minimum: ₹{{ minimumAllowedPrice }}</p>
+                  <p *ngIf="!productForm.get('minimumPrice')?.hasError('min')" class="text-xs text-gray-500 mt-1">You may set this higher than the base market price.</p>
               </div>
               <div>
                   <label class="block mb-2 text-sm font-medium text-gray-900">Pickup Location (City/District)</label>

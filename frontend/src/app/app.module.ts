@@ -17,7 +17,7 @@ import { NavbarComponent } from './components/navbar/navbar.component';
 import { LoginComponent } from './components/login/login.component';
 import { RegisterFarmerComponent } from './components/register-farmer/register-farmer.component';
 import { RegisterVendorComponent } from './components/register-vendor/register-vendor.component';
-import { RegisterAdminComponent } from './components/register-admin/register-admin.component';
+import { LandingPageComponent } from './components/landing-page/landing-page.component';
 
 // Interceptor
 import { JwtInterceptor } from './interceptors/jwt.interceptor';
@@ -32,6 +32,8 @@ import { VendorDashboardComponent } from './components/vendor/vendor-dashboard/v
 import { AvailableProductsComponent } from './components/vendor/available-products/available-products.component';
 import { MyBidsComponent } from './components/vendor/my-bids/my-bids.component';
 import { VendorTrackingComponent } from './components/vendor/vendor-tracking/vendor-tracking.component';
+import { VendorPaymentsComponent } from './components/vendor/vendor-payments/vendor-payments.component';
+import { AdminPaymentsComponent } from './components/admin/admin-payments/admin-payments.component';
 
 @NgModule({
   declarations: [
@@ -40,7 +42,7 @@ import { VendorTrackingComponent } from './components/vendor/vendor-tracking/ven
     LoginComponent,
     RegisterFarmerComponent,
     RegisterVendorComponent,
-    RegisterAdminComponent,
+    LandingPageComponent,
     FarmerDashboardComponent,
     SellProductComponent,
     MyRequestsComponent,
@@ -51,7 +53,9 @@ import { VendorTrackingComponent } from './components/vendor/vendor-tracking/ven
     VendorDashboardComponent,
     AvailableProductsComponent,
     MyBidsComponent,
-    VendorTrackingComponent
+    VendorTrackingComponent,
+    VendorPaymentsComponent,
+    AdminPaymentsComponent
   ],
   imports: [
     BrowserModule,

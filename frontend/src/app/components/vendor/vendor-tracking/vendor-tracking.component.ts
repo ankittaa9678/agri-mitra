@@ -13,6 +13,9 @@ export class VendorTrackingComponent implements OnInit {
   message = '';
   messageType = '';
 
+  showConfirmModal = false;
+  orderToConfirm: any = null;
+
   constructor(private api: ApiService) { }
 
   ngOnInit(): void {
@@ -28,19 +31,47 @@ export class VendorTrackingComponent implements OnInit {
     });
   }
 
-  confirmDelivery(orderId: number) {
-      if(confirm('Are you sure you want to mark this delivery as Confirmed? This will notify the Admin that the produce has reached your location and close the order.')) {
-          this.api.confirmDelivery(orderId).subscribe({
-              next: () => {
-                  const idx = this.trackingOrders.findIndex(o => o.id === orderId);
-                  if(idx > -1) {
-                      this.trackingOrders[idx].deliveryStatus = 'COMPLETED';
-                      this.showMessage('Delivery officially confirmed! Please rate the farmer to finish.', 'success');
-                  }
-              },
-              error: (err) => this.showMessage('Failed to complete delivery.', 'error')
-          });
-      }
+  payForOrder(orderId: number) {
+      this.api.payForOrder(orderId).subscribe({
+          next: () => {
+              const idx = this.trackingOrders.findIndex(o => o.id === orderId);
+              if(idx > -1) {
+                  this.trackingOrders[idx].paymentStatus = 'VERIFYING';
+                  this.showMessage('Payment initiated. Waiting for admin verification.', 'success');
+              }
+          },
+          error: (err) => this.showMessage('Failed to complete payment.', 'error')
+      });
+  }
+
+  openConfirmModal(order: any): void {
+      this.orderToConfirm = order;
+      this.showConfirmModal = true;
+  }
+
+  closeConfirmModal(): void {
+      this.showConfirmModal = false;
+      this.orderToConfirm = null;
+  }
+
+  executeConfirmDelivery(): void {
+      if(!this.orderToConfirm) return;
+      const orderId = this.orderToConfirm.id;
+      
+      this.api.confirmDelivery(orderId).subscribe({
+          next: () => {
+              const idx = this.trackingOrders.findIndex(o => o.id === orderId);
+              if(idx > -1) {
+                  this.trackingOrders[idx].deliveryStatus = 'COMPLETED';
+                  this.showMessage('Delivery officially confirmed! Please rate the farmer to finish.', 'success');
+              }
+              this.closeConfirmModal();
+          },
+          error: (err) => {
+              this.showMessage('Failed to complete delivery.', 'error');
+              this.closeConfirmModal();
+          }
+      });
   }
 
   submitRating(orderId: number) {

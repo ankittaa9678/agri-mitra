@@ -13,6 +13,7 @@ export class SellProductComponent implements OnInit {
   isLoading = false;
   successMessage = '';
   errorMessage = '';
+  minimumAllowedPrice = 0;
 
   availableCrops = ['Wheat', 'Rice', 'Cotton', 'Sugarcane', 'Soybean', 'Maize', 'Turmeric'];
   
@@ -33,10 +34,30 @@ export class SellProductComponent implements OnInit {
     this.productForm = this.fb.group({
       name: ['', Validators.required],
       qualityGrade: ['A', Validators.required],
-      quantity: ['', [Validators.required, Validators.min(1)]],
+      quantity: ['', [Validators.required, Validators.min(1), Validators.max(999999)]],
       minimumPrice: ['', [Validators.required, Validators.min(1)]],
       location: ['', Validators.required]
     });
+
+    this.productForm.get('name')?.valueChanges.subscribe(() => this.updateMinimumAllowedPrice());
+    this.productForm.get('quantity')?.valueChanges.subscribe(() => this.updateMinimumAllowedPrice());
+  }
+
+  updateMinimumAllowedPrice(): void {
+    const crop = this.productForm.get('name')?.value;
+    const qty = this.productForm.get('quantity')?.value;
+    
+    if (crop && qty > 0) {
+      this.minimumAllowedPrice = this.marketPrices[crop] * qty;
+      this.productForm.get('minimumPrice')?.setValidators([Validators.required, Validators.min(this.minimumAllowedPrice)]);
+      this.productForm.get('minimumPrice')?.updateValueAndValidity({ emitEvent: false });
+      this.productForm.patchValue({ minimumPrice: this.minimumAllowedPrice });
+    } else {
+      this.minimumAllowedPrice = 0;
+      this.productForm.get('minimumPrice')?.setValidators([Validators.required, Validators.min(1)]);
+      this.productForm.get('minimumPrice')?.updateValueAndValidity({ emitEvent: false });
+      this.productForm.patchValue({ minimumPrice: '' }, { emitEvent: false });
+    }
   }
 
   getMarketPrice(): string {

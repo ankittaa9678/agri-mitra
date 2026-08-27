@@ -1,0 +1,217 @@
+<div class="landing-wrapper bg-slate-900 text-slate-300 font-sans overflow-x-hidden w-full">
+  
+  <!-- HERO SECTION -->
+  <section class="relative min-h-screen flex flex-col items-center justify-center overflow-hidden w-full pt-20">
+    <!-- Animated Background Elements -->
+    <div class="absolute inset-0 w-full h-full pointer-events-none">
+      <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-emerald-500/20 rounded-full mix-blend-screen filter blur-[100px] animate-pulse"></div>
+      <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-teal-500/20 rounded-full mix-blend-screen filter blur-[100px] animate-pulse delay-1000"></div>
+      <!-- Background Grid Pattern -->
+      <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiM5Q0EzbkYiIGZpbGwtb3BhY2l0eT0iMC4wNSI+PHBhdGggZD0iTTM2IDM0djI2SDI0VjM0SDBWMjRoMjRWMEgzNnYyNGgyNFYzNEgzNnoiLz48L2c+PC9nPjwvc3ZnPg==')] opacity-20"></div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="relative z-10 text-center px-4 max-w-5xl mx-auto w-full">
+      <div class="inline-block px-4 py-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-400 text-sm font-bold tracking-widest mb-6 animate-fade-in-delayed shadow-[0_0_15px_rgba(16,185,129,0.2)]">
+        WELCOME TO THE FUTURE OF FARMING
+      </div>
+      
+      <!-- Main Title -->
+      <h1 class="text-6xl md:text-8xl lg:text-9xl font-black text-transparent bg-clip-text bg-gradient-to-br from-emerald-400 via-teal-200 to-cyan-500 tracking-tighter mb-2 animate-slide-up-glow drop-shadow-2xl">
+        AgriMitra
+      </h1>
+      
+      <!-- Subtitle explicitly showing "Landing Page" -->
+      <h2 class="text-2xl md:text-4xl font-light text-slate-300 tracking-[0.2em] uppercase mb-8 animate-fade-in-delayed border-b border-slate-700/50 pb-6 inline-block">
+        Official Landing Page
+      </h2>
+
+      <!-- Description -->
+      <p class="text-lg md:text-2xl text-slate-400 max-w-3xl mx-auto mb-12 animate-fade-in-delayed-more leading-relaxed font-light">
+        A revolutionary digital supply chain platform connecting <strong class="text-emerald-400 font-semibold">Farmers</strong> directly with verified <strong class="text-teal-400 font-semibold">Vendors</strong> through transparent auctions and strictly secure escrow payments.
+      </p>
+
+      <!-- Action Buttons -->
+      <div class="flex flex-col sm:flex-row gap-6 justify-center animate-bounce-in w-full max-w-md mx-auto sm:max-w-none">
+        <button routerLink="/register/farmer" class="group relative px-8 py-4 bg-emerald-500 text-slate-900 font-bold rounded-full transition-all duration-300 transform hover:scale-105 hover:-translate-y-1 shadow-[0_0_20px_rgba(16,185,129,0.4)] hover:shadow-[0_0_40px_rgba(16,185,129,0.7)] flex items-center justify-center overflow-hidden">
+          <span class="relative z-10 flex items-center text-lg">
+            🌾 Join as Farmer
+            <svg class="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+          </span>
+          <div class="absolute inset-0 bg-white/20 transform -skew-x-12 -translate-x-full"></div>
+        </button>
+
+        <button routerLink="/register/vendor" class="group px-8 py-4 bg-transparent border-2 border-emerald-500 text-emerald-400 hover:bg-emerald-500 hover:text-slate-900 font-bold rounded-full transition-all duration-300 transform hover:scale-105 hover:-translate-y-1 flex items-center justify-center shadow-[0_0_15px_rgba(16,185,129,0.1)] hover:shadow-[0_0_30px_rgba(16,185,129,0.6)]">
+          <span class="flex items-center text-lg">
+            🏢 Become a Vendor
+            <svg class="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+          </span>
+        </button>
+      </div>
+    </div>
+    
+    <!-- Scroll indicator -->
+    <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce opacity-50 flex flex-col items-center">
+      <span class="text-xs uppercase tracking-widest text-emerald-500 font-bold mb-2 cursor-default">Discover More</span>
+      <svg class="w-6 h-6 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+    </div>
+  </section>
+
+  <!-- STATS TAPE -->
+  <div class="w-full bg-emerald-950/40 border-y border-emerald-500/20 py-8 relative z-20">
+    <div class="max-w-7xl mx-auto px-4 grid grid-cols-2 md:grid-cols-4 gap-8 text-center divide-x divide-emerald-500/20">
+      <div class="px-4 hover:-translate-y-1 transition-transform cursor-default">
+        <p class="text-4xl md:text-5xl font-black text-emerald-400 drop-shadow-md">0%</p>
+        <p class="text-sm text-emerald-100/70 uppercase tracking-wider font-semibold mt-1">Hidden Fees</p>
+      </div>
+      <div class="px-4 hover:-translate-y-1 transition-transform cursor-default">
+        <p class="text-4xl md:text-5xl font-black text-emerald-400 drop-shadow-md">100%</p>
+        <p class="text-sm text-emerald-100/70 uppercase tracking-wider font-semibold mt-1">Secure Escrow</p>
+      </div>
+      <div class="px-4 hover:-translate-y-1 transition-transform cursor-default">
+        <p class="text-4xl md:text-5xl font-black text-emerald-400 drop-shadow-md">24/7</p>
+        <p class="text-sm text-emerald-100/70 uppercase tracking-wider font-semibold mt-1">Admin Support</p>
+      </div>
+      <div class="px-4 hover:-translate-y-1 transition-transform cursor-default">
+        <p class="text-4xl md:text-5xl font-black text-emerald-400 drop-shadow-md">Fast</p>
+        <p class="text-sm text-emerald-100/70 uppercase tracking-wider font-semibold mt-1">Instant Payouts</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- FEATURES GRID -->
+  <section class="py-24 relative z-10 w-full px-4 border-b border-slate-800 bg-slate-900/50">
+    <div class="max-w-7xl mx-auto w-full">
+      <div class="text-center mb-20 max-w-3xl mx-auto">
+        <h2 class="text-emerald-500 text-sm font-bold tracking-widest uppercase mb-3">Why Choose AgriMitra</h2>
+        <h3 class="text-4xl md:text-6xl font-black text-white mb-6 leading-tight">Empowering the <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-400">Agritech</span> Revolution</h3>
+        <p class="text-xl text-slate-400 font-light">We completely eliminate greedy middlemen, ensuring maximum profits for hardworking farmers and pristine quality verification for professional vendors.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+        <!-- Feature 1 -->
+        <div class="bg-slate-800/40 border border-slate-700/50 rounded-3xl p-8 hover:bg-slate-800 transition-colors group hover:border-emerald-500/50 shadow-lg cursor-default">
+          <div class="w-16 h-16 bg-emerald-500/10 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+            <svg class="w-8 h-8 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+          </div>
+          <h4 class="text-2xl font-bold text-white mb-3">Secure Escrow Payments</h4>
+          <p class="text-slate-400 leading-relaxed text-sm lg:text-base">Vendor payments are securely held in an escrow account. The farmer is paid only after the vendor officially confirms physical delivery using our interactive UPI UI.</p>
+        </div>
+        
+        <!-- Feature 2 -->
+        <div class="bg-slate-800/40 border border-slate-700/50 rounded-3xl p-8 hover:bg-slate-800 transition-colors group hover:border-teal-500/50 shadow-lg cursor-default">
+          <div class="w-16 h-16 bg-teal-500/10 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+            <svg class="w-8 h-8 text-teal-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
+          </div>
+          <h4 class="text-2xl font-bold text-white mb-3">Dynamic Live Bidding</h4>
+          <p class="text-slate-400 leading-relaxed text-sm lg:text-base">Farmers set a minimum expected price exactly based on market rates. Verified vendors participate in live, transparent auctions resulting in highly competitive payouts.</p>
+        </div>
+
+        <!-- Feature 3 -->
+        <div class="bg-slate-800/40 border border-slate-700/50 rounded-3xl p-8 hover:bg-slate-800 transition-colors group hover:border-cyan-500/50 shadow-lg cursor-default">
+          <div class="w-16 h-16 bg-cyan-500/10 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+            <svg class="w-8 h-8 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0"></path></svg>
+          </div>
+          <h4 class="text-2xl font-bold text-white mb-3">End-to-End Tracking</h4>
+          <p class="text-slate-400 leading-relaxed text-sm lg:text-base">Both Farmer and Vendor get beautiful tracking UI dashboards to monitor Admin verified production queues, real-time dispatch events, and final payment release.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS TIMELINE -->
+  <section class="py-24 relative z-10 w-full px-4 overflow-hidden">
+    <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-500/20 to-transparent"></div>
+    <div class="max-w-7xl mx-auto w-full">
+        <div class="text-center mb-20">
+            <h2 class="text-4xl md:text-5xl font-black text-white mb-4">How it strictly works</h2>
+            <p class="text-xl text-slate-400 font-light max-w-2xl mx-auto">Four incredibly simple steps to complete agricultural freedom and financial transparency.</p>
+        </div>
+
+        <div class="relative">
+            <!-- Connecting Line Background -->
+            <div class="hidden md:block absolute top-[50%] left-10 right-10 h-1.5 bg-slate-800 -translate-y-1/2 z-0 rounded-full">
+              <div class="h-full bg-gradient-to-r from-emerald-500 to-indigo-500 w-full opacity-40"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 md:gap-4 relative z-10">
+                
+                <div class="text-center relative px-2">
+                    <div class="w-20 h-20 mx-auto bg-slate-900 border-4 border-slate-700 rounded-full flex items-center justify-center text-3xl font-black text-emerald-500 mb-6 shadow-xl z-20 relative hover:border-emerald-500 hover:scale-110 transition-all cursor-default">1</div>
+                    <h5 class="text-xl font-bold text-white mb-2">Farmer Lists</h5>
+                    <p class="text-slate-400 text-sm">Farmer registers and lists the crop with Quality Grade, Location, and calculated Minimum Expected Price based on auto-updated market rates.</p>
+                </div>
+                
+                <div class="text-center relative px-2 md:mt-12">
+                    <div class="w-20 h-20 mx-auto bg-slate-900 border-4 border-slate-700 rounded-full flex items-center justify-center text-3xl font-black text-teal-400 mb-6 shadow-xl z-20 relative hover:border-teal-400 hover:scale-110 transition-all cursor-default">2</div>
+                    <h5 class="text-xl font-bold text-white mb-2">Vendors Bid</h5>
+                    <p class="text-slate-400 text-sm">Upon Admin verification, the product goes live on the Auction board. Verified vendors submit competitive bids above the designated minimum limit.</p>
+                </div>
+
+                <div class="text-center relative px-2">
+                    <div class="w-20 h-20 mx-auto bg-slate-900 border-4 border-slate-700 rounded-full flex items-center justify-center text-3xl font-black text-cyan-400 mb-6 shadow-xl z-20 relative hover:border-cyan-400 hover:scale-110 transition-all cursor-default">3</div>
+                    <h5 class="text-xl font-bold text-white mb-2">Auction Concludes</h5>
+                    <p class="text-slate-400 text-sm">Admin declares the Top Choice winner based on highest valid bid. Vendor strictly pays upfront into the secure platform escrow system.</p>
+                </div>
+
+                <div class="text-center relative px-2 md:mt-12">
+                    <div class="w-20 h-20 mx-auto bg-slate-900 border-4 border-slate-700 rounded-full flex items-center justify-center text-3xl font-black text-indigo-400 mb-6 shadow-xl z-20 relative hover:border-indigo-400 hover:scale-110 transition-all cursor-default">4</div>
+                    <h5 class="text-xl font-bold text-white mb-2">Delivery & Payout</h5>
+                    <p class="text-slate-400 text-sm">Produce is shipped and received. Vendor confirms receipt via Custom UI Modal. Admin dynamically releases escrow funds instantly to the Farmer.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+  </section>
+
+  <!-- CALL TO ACTION MODULE -->
+  <section class="py-20 px-4 w-full">
+      <div class="max-w-5xl mx-auto rounded-[2rem] overflow-hidden relative shadow-[0_0_50px_rgba(16,185,129,0.15)] border border-emerald-500/30">
+          <div class="absolute inset-0 bg-gradient-to-br from-slate-800 to-slate-900 z-0"></div>
+          <!-- Decorative SVG BG -->
+          <div class="absolute inset-0 z-0 opacity-10">
+              <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                      <pattern id="dotPattern" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+                          <circle fill="#10b981" cx="2" cy="2" r="2"></circle>
+                      </pattern>
+                  </defs>
+                  <rect x="0" y="0" width="100%" height="100%" fill="url(#dotPattern)"></rect>
+              </svg>
+          </div>
+          
+          <div class="relative z-10 p-12 md:p-20 text-center">
+              <h2 class="text-3xl md:text-5xl font-black text-white mb-6 leading-tight">Ready to transform your<br>agricultural supply chain?</h2>
+              <p class="text-lg md:text-xl text-emerald-100/70 mb-10 max-w-2xl mx-auto font-light">Join thousands of verified members benefiting from zero-middleman transactions, highly competitive auctions, and advanced tracking tools today.</p>
+              
+              <div class="flex flex-col sm:flex-row justify-center gap-5">
+                  <button routerLink="/register/farmer" class="px-8 py-4 bg-emerald-500 hover:bg-emerald-400 text-slate-900 text-lg font-extrabold rounded-xl transition-transform transform hover:-translate-y-1 active:scale-95 shadow-[0_10px_20px_rgba(16,185,129,0.3)]">
+                      Get Started as Farmer
+                  </button>
+                  <button routerLink="/register/vendor" class="px-8 py-4 bg-slate-800 hover:bg-slate-700 border-2 border-emerald-500/50 hover:border-emerald-500 text-emerald-400 text-lg font-bold rounded-xl transition-all transform hover:-translate-y-1 active:scale-95 shadow-lg">
+                      Become a Verified Vendor
+                  </button>
+              </div>
+          </div>
+      </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="w-full bg-slate-950 py-12 px-4 border-t border-slate-800/80 text-center relative z-20">
+      <h2 class="text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-emerald-500 to-teal-400 mb-2 inline-block">AgriMitra</h2>
+      <p class="text-slate-500 text-sm mb-8">Connecting Indian Agriculture. Beautifully. Securely.</p>
+      
+      <div class="flex justify-center flex-wrap gap-6 md:gap-10 text-sm font-semibold text-slate-400 mb-8 max-w-lg mx-auto">
+          <a class="hover:text-emerald-400 transition-colors cursor-pointer">Home</a>
+          <a class="hover:text-emerald-400 transition-colors cursor-pointer">Auctions</a>
+          <a class="hover:text-emerald-400 transition-colors cursor-pointer">Security Policy</a>
+          <a class="hover:text-emerald-400 transition-colors cursor-pointer">Admin Governance</a>
+      </div>
+      
+      <div class="text-slate-600 text-xs font-medium">
+          &copy; 2026 AgriMitra Integrated Platform. All Rights Reserved.<br>
+          <span class="text-slate-700 mt-1 inline-block">Not a real banking or government entity (Demo Platform).</span>
+      </div>
+  </footer>
+
+</div>
